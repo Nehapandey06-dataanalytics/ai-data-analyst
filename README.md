@@ -57,4 +57,4 @@ _Add dashboard, insights and chat screenshots here._
 - Free API tiers have rate limits.
 
 ## Author
-Priya Kumari Pandey
+Neha Kumari Pandey
