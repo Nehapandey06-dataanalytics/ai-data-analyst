@@ -1,32 +1,60 @@
-# AI Data Analyst Assistant
+# 📊 AI Data Analyst Assistant
 
-Chat with your data in plain English. Upload a CSV/Excel file, ask a question, and the app
-generates pandas code, runs it, shows the result, an auto chart (Plotly) and business insights.
+An AI-powered data analysis app. Upload a CSV/Excel file and the app **automatically builds a dashboard**
+(KPIs, charts and written insights). You can then **type plain-English instructions to change the dashboard**
+or ask questions about your data in a chat.
+
+**🔗 Live demo:** https://ai-data-analyst-ff3o3g5hbqdporhilwr6bn.streamlit.app/
+
+> Use your own free Gemini API key (https://aistudio.google.com/api-keys) in the sidebar. A sample dataset
+> (`sales_data.csv`) is included in this repo.
 
 ## Features
-- CSV / Excel upload with data preview and summary stats
-- Natural-language questions -> LLM-generated pandas code -> executed result
-- Auto charts with Plotly
-- AI-written insights for every answer
-- Auto-retry when generated code fails
-- Chat history, "show generated code" for transparency
+- **Auto dashboard**: the LLM studies the dataset and generates KPI cards and charts (Plotly) in one click
+- **Chat-to-edit**: "add a pie chart of sales by segment", "remove chart 3", "make chart 2 a bar chart"
+- **Undo** for dashboard changes
+- **Key insights**: AI-written findings and recommendations based on the actual numbers
+- **Chat with your data**: ask questions, the AI writes pandas code, runs it and shows result + chart + insight
+- **Sidebar filters** that apply to the whole dashboard
+- **Self-repair**: if generated code fails, the app sends the error back to the LLM to fix it
+- **Export** the dashboard as a standalone HTML file
+- Transparency: every chart has a "code" section showing the generated pandas/Plotly code
 - Works with Gemini (free tier) or Claude
 
+## How it works
+1. The app reads the dataset schema, column types, sample rows and categorical values.
+2. The LLM returns a JSON list of dashboard widgets (title, type, pandas/Plotly code).
+3. The app runs each widget's code on the data (with basic safety checks) and renders the result.
+4. For edits, the current widget list + your instruction goes back to the LLM, which returns the updated list.
+
 ## Tech stack
-Python, Streamlit, pandas, Plotly, Gemini / Claude API
+Python · Streamlit · pandas · Plotly · Gemini / Claude API · Prompt engineering
 
 ## Run locally
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app_v2.py
 ```
-Then enter your API key in the sidebar and upload a dataset.
+Then enter your API key in the sidebar and upload a dataset (try `sales_data.csv`).
 
-## Example questions
+## Example prompts
+**Chat tab**
 - Which category has the highest total sales?
-- Show monthly revenue trend as a line chart
-- Are there any outliers in the price column?
+- Which region had the biggest sales drop in Q3 2025 compared to Q2 2025?
+- Which products are giving negative profit?
 
-## Note
-Generated code runs locally with basic safety checks (blocked imports / file access).
-Use it on your own machine with non-sensitive data.
+**Dashboard edit box**
+- add a line chart of monthly profit
+- remove chart 3
+- change chart 2 to a horizontal bar chart
+
+## Screenshots
+_Add dashboard, insights and chat screenshots here._
+
+## Limitations
+- Generated code is executed with basic blocked-pattern checks, not a full sandbox. Use non-sensitive data.
+- Output quality depends on the LLM; complex requests may need a rephrase.
+- Free API tiers have rate limits.
+
+## Author
+Priya Kumari Pandey
