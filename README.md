@@ -49,7 +49,13 @@ Then enter your API key in the sidebar and upload a dataset (try `sales_data.csv
 - change chart 2 to a horizontal bar chart
 
 ## Screenshots
-_Add dashboard, insights and chat screenshots here._
+<img width="1251" height="836" alt="image" src="https://github.com/user-attachments/assets/b37a138d-e1e3-479d-9e82-a483fc44bae3" />
+<img width="1202" height="818" alt="image" src="https://github.com/user-attachments/assets/f2f0188c-caea-4c83-8e8b-8844fc29ed79" />
+<img width="1225" height="848" alt="image" src="https://github.com/user-attachments/assets/b9ae80c8-0fe1-482c-803a-885ed648601f" />
+<img width="1225" height="810" alt="image" src="https://github.com/user-attachments/assets/829b50a2-2e31-4747-acf1-3eb427e84320" />
+<img width="1228" height="509" alt="image" src="https://github.com/user-attachments/assets/731ed925-dfe8-4008-87c4-14740b97f266" />
+
+
 
 ## Limitations
 - Generated code is executed with basic blocked-pattern checks, not a full sandbox. Use non-sensitive data.
